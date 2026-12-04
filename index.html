@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afro Mini Games</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: linear-gradient(135deg, #1b5e20, #fdd835, #c62828);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      user-select: none;
+    }
+    h1 { font-size: 28px; margin-bottom: 5px; text-shadow: 2px 2px 4px #000; }
+    #score { font-size: 55px; font-weight: bold; margin: 20px 0; text-shadow: 2px 2px 6px #000; }
+    #tap-btn {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 6px solid white;
+      background: #ff9800;
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      transition: transform 0.1s;
+    }
+    #tap-btn:active { transform: scale(0.92); }
+  </style>
+</head>
+<body>
+  <h1>🌍 AFRO MINI GAMES</h1>
+  <p id="user">ሰላም ተጫዋች!</p>
+  <div id="score">0</div>
+  <button id="tap-btn">ንካ / TAP!</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      document.getElementById('user').innerText = "ሰላም " + tg.initDataUnsafe.user.first_name + "!";
+    }
+    let score = 0;
+    document.getElementById('tap-btn').addEventListener('click', () => {
+      score++;
+      document.getElementById('score').innerText = score;
+      if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+    });
+  </script>
+</body>
+</html>
